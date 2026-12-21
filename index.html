@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<!-- version: 2026-12-21-maximum-luxury -->
+<!-- version: 2026-12-21-wedding-music -->
 <title>قراءة فاتحة مهند «أبو الحسام»</title>
 <meta name="description" content="مبارك قراءة فاتحة مهند «أبو الحسام» — 24 كانون الأول 2026"><meta name="theme-color" content="#14100c"><meta property="og:title" content="قراءة فاتحة مهند «أبو الحسام»"><meta property="og:description" content="مبارك يا مهند «أبو الحسام» — الخميس 24 كانون الأول 2026">
 <noscript><style>#curtain{display:none!important}
@@ -210,6 +210,9 @@ figcaption{font-size:1.32rem;padding:18px 16px 24px}
 .seal{border:5px double var(--gold2);outline:1px solid rgba(216,168,96,.5);outline-offset:7px}
 @media(max-width:560px){.brothers{padding:14px}.archwrap{outline-offset:5px}.rings{transform:scale(.88)}}
 @media(prefers-reduced-motion:reduce){h2,.archwrap .rose{animation:none}}
+#musicBtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:55;padding:13px 22px;font-size:1.05rem;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s,visibility .6s,transform .6s}
+#musicBtn.show{opacity:1;visibility:visible;transform:none}
+@media(max-width:560px){#musicBtn{padding:12px 18px;font-size:1rem}}
 </style>
 </head><body>
 <div id="curtain"><div class="seal"><p class="basmala">بسم الله الرحمن الرحيم</p><h1>قراءة فاتحة مهند</h1><p class="nickname">«أبو الحسام»</p><p>الخميس 24 كانون الأول 2026</p><button onclick="openCurtain()">افتحوا أبواب الفرحة</button></div></div>
@@ -239,10 +242,11 @@ figcaption{font-size:1.32rem;padding:18px 16px 24px}
 <section class="glass"><h2>دعوة من القلب</h2><p>اللهم بارك لمهند في خطوته، واجعلها بداية خير وسعادة، واجمعه بمن يحب على المودة والرحمة، واكتب له أيامًا مليئة بالفرح والهناء. 🤲</p></section>
 <p class="orn">💍 🌹 ✦ 🌹 💍</p><p class="finale">مبارك يا مهند «أبو الحسام»، وعقبال الفرحة الكبيرة 🤲💍🌹</p>
 </div>
+<button id="musicBtn" type="button" onclick="toggleMusic()" aria-pressed="false">🎵 تشغيل الموسيقى</button>
 <div id="lightbox" onclick="this.classList.remove('show')"><img alt="صورة مكبرة"><p></p></div>
 <script>
 document.body.style.overflow='hidden';
-function openCurtain(){document.getElementById('curtain').classList.add('open');document.body.style.overflow='';window.scrollTo(0,0);setTimeout(celebrate,350);}
+function openCurtain(){document.getElementById('curtain').classList.add('open');document.body.style.overflow='';window.scrollTo(0,0);document.getElementById('musicBtn').classList.add('show');startMusic(0.9);setTimeout(celebrate,350);}
 let AC=null;
 function applause(){
  try{
@@ -270,6 +274,116 @@ function applause(){
   }
  }catch(e){}
 }
+
+/* ===== Original wedding music, generated live with Web Audio (no file, no rights) ===== */
+let musicOn=false,musicTimer=null,musicGain=null,musicStep=0,musicNext=0,musicNoise=null;
+const MUSIC_STEP=60/116/2; // eighth notes at 116 BPM
+const MUSIC_MELODY=[
+ 74,0,72,70,69,0,67,66,  62,0,66,67,69,0,70,69,
+ 74,0,72,70,69,0,67,66,  66,0,63,62,62,0,0,0,
+ 69,0,70,72,74,0,72,70,  69,0,67,66,67,0,69,70,
+ 72,0,70,69,67,0,66,63,  62,0,66,69,74,0,0,0];
+const MUSIC_BASS=[50,55,50,45,50,55,45,50];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function musicButton(){
+ const b=document.getElementById('musicBtn');
+ b.textContent=musicOn?'⏸️ إيقاف الموسيقى':'🎵 تشغيل الموسيقى';
+ b.setAttribute('aria-pressed',musicOn?'true':'false');
+}
+function pluck(freq,t,vol,dur){
+ const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+ o.type='triangle';o.frequency.value=freq;
+ o2.type='sine';o2.frequency.value=freq*2;
+ const g2=AC.createGain();g2.gain.value=0.35;
+ f.type='lowpass';f.frequency.value=2600;f.Q.value=0.4;
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(f);o2.connect(g2).connect(f);f.connect(g).connect(musicGain);
+ o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05);
+}
+function bassNote(freq,t){
+ const o=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';o.frequency.value=freq;
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+ o.connect(g).connect(musicGain);o.start(t);o.stop(t+0.6);
+}
+function drum(kind,t){
+ if(kind==='dum'){
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,t);
+  o.frequency.exponentialRampToValueAtTime(68,t+0.16);
+  g.gain.setValueAtTime(0.20,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.20);
+  o.connect(g).connect(musicGain);o.start(t);o.stop(t+0.22);
+ }else{
+  const src=AC.createBufferSource();src.buffer=musicNoise;
+  const f=AC.createBiquadFilter(),g=AC.createGain();
+  f.type=kind==='tek'?'bandpass':'highpass';
+  f.frequency.value=kind==='tek'?1900:6500;f.Q.value=0.9;
+  const vol=kind==='tek'?0.055:0.014,dur=kind==='tek'?0.06:0.04;
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(f).connect(g).connect(musicGain);
+  src.start(t,Math.random()*0.4,dur+0.02);
+ }
+}
+function scheduleMusicStep(step,t){
+ const bar=Math.floor(step/8),beat=step%8,note=MUSIC_MELODY[step];
+ if(note)pluck(mf(note),t,0.16,0.62);
+ if(beat===0||beat===4)bassNote(mf(MUSIC_BASS[bar]),t);
+ if(beat===0||beat===4)drum('dum',t);
+ if(beat===2||beat===3||beat===6)drum('tek',t);
+ drum('shaker',t);
+}
+function musicScheduler(){
+ if(!musicOn)return;
+ if(musicNext<AC.currentTime-0.25)musicNext=AC.currentTime+0.05; // skip missed steps, never burst
+ while(musicNext<AC.currentTime+0.35){
+  scheduleMusicStep(musicStep,musicNext);
+  musicStep=(musicStep+1)%MUSIC_MELODY.length;
+  musicNext+=MUSIC_STEP;
+ }
+}
+function startMusic(delay){
+ if(musicOn)return;
+ try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  if(!musicNoise){
+   musicNoise=AC.createBuffer(1,AC.sampleRate*0.5,AC.sampleRate);
+   const d=musicNoise.getChannelData(0);
+   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  musicGain=AC.createGain();
+  musicGain.gain.setValueAtTime(0.0001,AC.currentTime);
+  musicGain.gain.exponentialRampToValueAtTime(0.9,AC.currentTime+0.8);
+  musicGain.connect(AC.destination);
+  musicOn=true;musicStep=0;
+  musicNext=AC.currentTime+(delay||0.08);
+  musicScheduler();
+  musicTimer=setInterval(musicScheduler,120);
+  musicButton();
+ }catch(e){musicOn=false;musicButton();}
+}
+function stopMusic(){
+ if(!musicOn)return;
+ musicOn=false;
+ if(musicTimer)clearInterval(musicTimer);
+ musicTimer=null;
+ if(musicGain&&AC){
+  const g=musicGain,t=AC.currentTime;
+  g.gain.cancelScheduledValues(t);
+  g.gain.setValueAtTime(Math.max(g.gain.value,0.0001),t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+  setTimeout(()=>{try{g.disconnect();}catch(e){}},400);
+ }
+ musicGain=null;
+ musicButton();
+}
+function toggleMusic(){musicOn?stopMusic():startMusic(0.08);}
 function celebrate(){
  applause();
  const colors=['#f0d08a','#d8a860','#8c1d2f','#f3ede3','#b8734a','#fff2c4'];
