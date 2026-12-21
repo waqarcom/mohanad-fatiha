@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<!-- version: 2026-12-21-luxury-plus -->
+<!-- version: 2026-12-21-luxury-fixed -->
 <title>قراءة فاتحة مهند</title>
-<meta name="description" content="مبارك قراءة فاتحة مهند — 24 كانون الأول 2026">
+<meta name="description" content="مبارك قراءة فاتحة مهند — 24 كانون الأول 2026"><meta name="theme-color" content="#14100c"><meta property="og:title" content="قراءة فاتحة مهند"><meta property="og:description" content="مبارك يا مهند — الخميس 24 كانون الأول 2026">
+<noscript><style>#curtain{display:none!important}</style></noscript>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;color:#f3ede3;font-family:'Segoe UI',Tahoma,Arial,sans-serif;text-align:center;overflow-x:hidden;
@@ -77,16 +78,37 @@ figure img,.frame img{cursor:zoom-in;transition:transform .5s}
 #lightbox p{color:#ffe3a3;font-size:1.3rem;font-weight:700}
 .heart{position:fixed;z-index:70;pointer-events:none;animation:heartUp 2.6s ease-out forwards;text-shadow:0 0 16px rgba(216,168,96,.8)}
 @keyframes heartUp{to{transform:translateY(-46vh) rotate(24deg) scale(1.5);opacity:0}}
-.js .reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 .seal h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:10px 0}
 .seal .basmala{font-size:1.5rem;color:#f0d08a}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== Fixed + More Luxury ===== */
+body{overflow-x:clip}
+.wrap{padding-bottom:90px}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:8px -6px auto;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,168,96,.20),transparent);pointer-events:none}
+.arch{position:relative}
+.date{box-shadow:0 0 26px rgba(216,168,96,.22)}
+.frame,figure,.letter,.glass{position:relative}
+.frame::before,figure::before{content:"✦";position:absolute;top:6px;inset-inline-start:12px;z-index:3;color:#ffe3a3;font-size:1.15rem;text-shadow:0 0 12px #d8a860;pointer-events:none}
+.frame img,figure img{image-rendering:auto}
+figcaption{border-top:1px solid rgba(216,168,96,.35)}
+.letter p:last-child{color:#f0d08a;font-size:1.3rem}
+.finale{border-top:1px solid rgba(216,168,96,.4);padding-top:26px}
+#lightbox img{object-fit:contain}
+button{min-height:52px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:560px){.wrap{padding-inline:12px}.seal{padding:38px 20px}.grid{grid-template-columns:1fr}.actions button{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+.archwrap{position:relative;max-width:560px;margin:14px auto 6px;padding:26px 18px 18px;border:2px solid rgba(216,168,96,.75);border-radius:280px 280px 28px 28px;background:radial-gradient(420px 260px at 50% 0%,rgba(216,168,96,.16),transparent 70%);box-shadow:0 0 60px rgba(216,168,96,.25),inset 0 0 40px rgba(216,168,96,.10)}
+.archwrap .rose{position:absolute;bottom:14px;font-size:2rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.archwrap .r1{inset-inline-start:16px}.archwrap .r2{inset-inline-end:16px}
 </style></head><body>
 <div id="curtain"><div class="seal"><p class="basmala">بسم الله الرحمن الرحيم</p><h1>قراءة فاتحة مهند</h1><p>الخميس 24 كانون الأول 2026</p><button onclick="openCurtain()">افتحوا أبواب الفرحة</button></div></div>
 <canvas id="particles"></canvas>
 <div class="wrap">
-<section class="hero"><div class="rings"><i></i><i></i><b>💎</b></div><p>💍 مبارك يا مهند 💍</p><div class="arch">مهند</div>
+<section class="hero"><div class="rings"><i></i><i></i><b>💎</b></div><p>💍 مبارك يا مهند 💍</p><div class="archwrap"><span class="rose r1">🌹</span><div class="arch">مهند</div><span class="rose r2">🌹</span></div>
 <p class="date">الخميس 24 كانون الأول 2026</p><div id="count"></div>
 <button onclick="celebrate()">احتفل مع مهند 🎉</button>
 <div class="actions"><button onclick="shareSite()">شاركوا الفرحة 🔗</button><button onclick="addCalendar()">أضفوا الموعد للتقويم 📅</button><button onclick="hearts()">ابعتوا قلوب ❤️</button></div>
@@ -111,7 +133,8 @@ figure img,.frame img{cursor:zoom-in;transition:transform .5s}
 </div>
 <div id="lightbox" onclick="this.classList.remove('show')"><img alt="صورة مكبرة"><p></p></div>
 <script>
-function openCurtain(){document.getElementById('curtain').classList.add('open');setTimeout(celebrate,350);}
+document.body.style.overflow='hidden';
+function openCurtain(){document.getElementById('curtain').classList.add('open');document.body.style.overflow='';window.scrollTo(0,0);setTimeout(celebrate,350);}
 let AC=null;
 function applause(){
  try{
@@ -129,15 +152,13 @@ function applause(){
   // individual claps: short filtered noise bursts, many hands, slight randomness
   for(let c=0;c<150;c++){
     const when=t0+Math.random()*2.7, cl=0.07+Math.random()*0.05;
-    const b=AC.createBuffer(1,AC.sampleRate*cl,AC.sampleRate), ch=b.getChannelData(0);
-    for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,2.2);
-    const src=AC.createBufferSource();src.buffer=b;
+    const src=AC.createBufferSource();src.buffer=buf;src.playbackRate.value=0.85+Math.random()*0.5;
     const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*1600;f.Q.value=1.1;
     const g=AC.createGain();const vol=0.12+Math.random()*0.30;
     g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(0.0001,when+cl);
     let out=g;
     if(AC.createStereoPanner){const pan=AC.createStereoPanner();pan.pan.value=Math.random()*1.6-0.8;g.connect(pan);out=pan;}
-    src.connect(f).connect(g);out.connect(master);src.start(when);
+    src.connect(f).connect(g);out.connect(master);src.start(when,Math.random()*1.5,cl+0.05);
   }
  }catch(e){}
 }
@@ -161,15 +182,16 @@ document.documentElement.classList.add('js');
 // golden dust particles
 (function(){const c=document.getElementById('particles'),x=c.getContext('2d');let W,H,ps=[];
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;}size();addEventListener('resize',size);
-for(let i=0;i<90;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.4,s:.25+Math.random()*.8,o:.25+Math.random()*.65,ph:Math.random()*6.28});
-(function loop(t){x.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/900+p.ph)*.35;if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
-x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fillStyle='rgba(240,208,138,'+(p.o*(0.65+0.35*Math.sin(t/500+p.ph)))+')';x.shadowColor='#d8a860';x.shadowBlur=10;x.fill();});
-requestAnimationFrame(loop);})(0);})();
+for(let i=0;i<42;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.4,s:.25+Math.random()*.8,o:.25+Math.random()*.65,ph:Math.random()*6.28});
+(function loop(t){if(!document.hidden){x.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/900+p.ph)*.35;if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
+x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fillStyle='rgba(240,208,138,'+(p.o*(0.65+0.35*Math.sin(t/500+p.ph)))+')';x.fill();});
+}requestAnimationFrame(loop);})(0);})();
 // lightbox with caption
 document.querySelectorAll('figure img,.frame img').forEach(img=>{img.addEventListener('click',()=>{
  const lb=document.getElementById('lightbox');lb.querySelector('img').src=img.src;
  const cap=img.closest('figure')?.querySelector('figcaption')?.textContent||img.closest('.frame')?.querySelector('p')?.textContent||'';
  lb.querySelector('p').textContent=cap;lb.classList.add('show');});});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
 function hearts(){for(let i=0;i<26;i++){let h=document.createElement('div');h.className='heart';h.textContent=['❤️','💛','✨','💍'][i%4];
  h.style.left=(4+Math.random()*92)+'vw';h.style.top=(72+Math.random()*20)+'vh';h.style.fontSize=(20+Math.random()*26)+'px';
  h.style.animationDelay=(Math.random()*.9)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),3800);}applause();}
@@ -183,6 +205,7 @@ function tick(){let d=target-new Date();const el=document.getElementById('count'
  let days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
  el.innerHTML='<span><b>'+days+'</b>يوم</span><span><b>'+h+'</b>ساعة</span><span><b>'+m+'</b>دقيقة</span><span><b>'+s+'</b>ثانية</span>';}
 tick();setInterval(tick,1000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'240px 0px'});
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500);
 document.querySelectorAll('figure,.frame,.letter').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 </script></body></html>
